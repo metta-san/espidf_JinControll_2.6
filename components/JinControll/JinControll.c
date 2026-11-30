@@ -38,9 +38,24 @@ void jc_sw_read(jc_sw_handler_config_t *sw_config)
 
 
 
+void jc_led_init(jc_ledc_handler_config_t *ledc_config) {
+    uint64_t mask = 0ULL;
+    for (uint8_t i = 0; i < ledc_config->len; i++) mask |= (1ULL << ledc_config->l_state->pin);
+    gpio_config_t led_conf = {
+        .pin_bit_mask = mask,
+        .mode = GPIO_MODE_OUTPUT,
+        .pull_down_en = GPIO_PULLDOWN_ENABLE,
+        .pull_up_en = GPIO_PULLUP_DISABLE,
+        .intr_type = GPIO_INTR_DISABLE,
+    };
+    gpio_config(&led_conf);
+}
+
+
+
+// ADC
+
 adc_oneshot_unit_handle_t adc_handle;
-
-
 
 void jc_adc_init(jc_adc_handler_config_t *adc_config, int adc_unit, int adc_atten)
 {
@@ -68,49 +83,59 @@ void jc_adc_read(jc_adc_handler_config_t *adc_config)
 
 
 
-#define ADC_UNIT        ADC_UNIT_1          // ADC1
-#define ADC_BITWIDTH    ADC_BITWIDTH_12     // 12-bit resolution (0-4095)
-#define ADC_ATTEN       ADC_ATTEN_DB_12     // ~3.3V full-scale voltage
+
+/*
 
 #define LEDC_FREQ_HZ 2000
 #define LEDC_RESOLUTION LEDC_TIMER_10_BIT
 #define LEDC_TIMER LEDC_TIMER_0
 #define LEDC_CH LEDC_CHANNEL_0
 
+.speed_mode = LEDC_LOW_SPEED_MODE,
+.duty_resolution = LEDC_RESOLUTION,
+.timer_num = LEDC_TIMER,
+.freq_hz = LEDC_FREQ_HZ,
+.clk_cfg = LEDC_AUTO_CLK,
+
+*/
+
 
 ledc_channel_config_t chan_conf = {};
 
-void ledc_init(int ledc_chan_default, ) {
+ledc_channel_config_t* jc_ledc_config(int ledc_chan, int ledc_reso, int ledc_timer, int ledc_freq, int ledc_clk)
+{
     ledc_timer_config_t timer_conf = {
         .speed_mode = LEDC_LOW_SPEED_MODE,
-        .duty_resolution = LEDC_RESOLUTION,
-        .timer_num = LEDC_TIMER,
-        .freq_hz = LEDC_FREQ_HZ,
-        .clk_cfg = LEDC_AUTO_CLK,
+        .duty_resolution = ledc_reso,
+        .timer_num = ledc_timer,
+        .freq_hz = ledc_freq,
+        .clk_cfg = ledc_clk,
     };
     ESP_ERROR_CHECK(ledc_timer_config(&timer_conf));
 
     const ledc_channel_config_t chan_conf = {
         .gpio_num = LED_PIN_DEFOULT,
         .speed_mode = LEDC_LOW_SPEED_MODE,
-        .channel = LEDC_CH,
+        .channel = ledc_chan,
         .intr_type = LEDC_INTR_DISABLE,
-        .timer_sel = LEDC_TIMER,
+        .timer_sel = ledc_timer,
         .duty = 0,
         .hpoint = 0
     };
+
+    return &chan_conf;
 }
 
 
 
-void ledc_chan_init(ledc_channel_config_t* conf, int gpio, int chan) {
+void jc_ledc_chan_init(ledc_channel_config_t* conf, int gpio, int chan) {
     *conf = chan_conf;
     conf->gpio_num = gpio;
     conf->channel  = chan;
     ESP_ERROR_CHECK(ledc_channel_config(conf));
 }
 
-void ledc_write(int ledc_ch, int duty) {
+void jc_ledc_write(int ledc_ch, int duty) {
     ESP_ERROR_CHECK(ledc_set_duty(LEDC_LOW_SPEED_MODE, ledc_ch, duty));
     ESP_ERROR_CHECK(ledc_update_duty(LEDC_LOW_SPEED_MODE, ledc_ch));
 }

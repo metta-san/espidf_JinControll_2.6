@@ -39,27 +39,15 @@ ledc_channel_config_t ledc_channels[6];
 
 
 
-void led_init() {
-    uint64_t mask = 0ULL;
-    for (uint8_t i = 0; i < LED_LEN; i++) mask |= (1ULL << leds[i].pin);
-    gpio_config_t led_conf = {
-        .pin_bit_mask = mask,
-        .mode = GPIO_MODE_OUTPUT,
-        .pull_down_en = GPIO_PULLDOWN_ENABLE,
-        .pull_up_en = GPIO_PULLUP_DISABLE,
-        .intr_type = GPIO_INTR_DISABLE,
-    };
-    gpio_config(&led_conf);
-}
-
-LEDC_CH;
 
 void app_main(void)
 {
-    sw_init();
-    adc_init( , ADC_UNIT, ADC_ATTEN);
-    led_init();
-    ledc_init();
+    jc_sw_init();
+    jc_adc_init( , ADC_UNIT, ADC_ATTEN);
+
+    jc_led_init();
+
+    ledc_channel_config_t* ch_conf = jc_ledc_init();
 
     for (int i = 0; i < LED_LEN; i++) {
         ledc_chan_init(&(ledc_channels[i]), leds[i].pin, leds[i].ledc_chan);
