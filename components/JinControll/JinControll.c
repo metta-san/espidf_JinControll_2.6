@@ -22,7 +22,7 @@ void jc_sw_handler_init(jc_sw_handler_config_t *sw_config)
     gpio_config(&sw_conf);
 }
 
-void sw_read(jc_sw_handler_config_t *sw_config)
+void jc_sw_read(jc_sw_handler_config_t *sw_config)
 {
     for (int i = 0; i < sw_config->len; i++) {
         bool lv = !gpio_get_level(sw_config->sw_state->pin);
@@ -42,7 +42,7 @@ adc_oneshot_unit_handle_t adc_handle;
 
 
 
-void adc_init(jc_adc_handler_config_t *adc_config, int adc_unit, int adc_atten)
+void jc_adc_init(jc_adc_handler_config_t *adc_config, int adc_unit, int adc_atten)
 {
     adc_oneshot_unit_init_cfg_t unit_config = {
         .unit_id = adc_unit,
@@ -59,6 +59,58 @@ void adc_init(jc_adc_handler_config_t *adc_config, int adc_unit, int adc_atten)
 }
 
 
-void adc_read(jc_adc_handler_config_t *adc_config) {
+void jc_adc_read(jc_adc_handler_config_t *adc_config)
+{
     adc_oneshot_read(adc_handle, adc_config->adc_state->adc_chan, &adc_config->adc_state->adc_val);
+}
+
+
+
+
+
+#define ADC_UNIT        ADC_UNIT_1          // ADC1
+#define ADC_BITWIDTH    ADC_BITWIDTH_12     // 12-bit resolution (0-4095)
+#define ADC_ATTEN       ADC_ATTEN_DB_12     // ~3.3V full-scale voltage
+
+#define LEDC_FREQ_HZ 2000
+#define LEDC_RESOLUTION LEDC_TIMER_10_BIT
+#define LEDC_TIMER LEDC_TIMER_0
+#define LEDC_CH LEDC_CHANNEL_0
+
+
+ledc_channel_config_t chan_conf = {};
+
+void ledc_init(int ledc_chan_default, ) {
+    ledc_timer_config_t timer_conf = {
+        .speed_mode = LEDC_LOW_SPEED_MODE,
+        .duty_resolution = LEDC_RESOLUTION,
+        .timer_num = LEDC_TIMER,
+        .freq_hz = LEDC_FREQ_HZ,
+        .clk_cfg = LEDC_AUTO_CLK,
+    };
+    ESP_ERROR_CHECK(ledc_timer_config(&timer_conf));
+
+    const ledc_channel_config_t chan_conf = {
+        .gpio_num = LED_PIN_DEFOULT,
+        .speed_mode = LEDC_LOW_SPEED_MODE,
+        .channel = LEDC_CH,
+        .intr_type = LEDC_INTR_DISABLE,
+        .timer_sel = LEDC_TIMER,
+        .duty = 0,
+        .hpoint = 0
+    };
+}
+
+
+
+void ledc_chan_init(ledc_channel_config_t* conf, int gpio, int chan) {
+    *conf = chan_conf;
+    conf->gpio_num = gpio;
+    conf->channel  = chan;
+    ESP_ERROR_CHECK(ledc_channel_config(conf));
+}
+
+void ledc_write(int ledc_ch, int duty) {
+    ESP_ERROR_CHECK(ledc_set_duty(LEDC_LOW_SPEED_MODE, ledc_ch, duty));
+    ESP_ERROR_CHECK(ledc_update_duty(LEDC_LOW_SPEED_MODE, ledc_ch));
 }

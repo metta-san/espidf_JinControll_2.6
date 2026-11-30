@@ -10,6 +10,11 @@
 #include "esp_adc/adc_oneshot.h"
 
 
+
+#define LED_PIN_DEFOULT GPIO_NUM_7
+
+
+
 #ifdef _cplusplus
 extern "C" {
 #endif
@@ -39,7 +44,7 @@ typedef struct {
 
 void jc_sw_handler_init(jc_sw_handler_config_t *sw_config);
 
-void sw_read(jc_sw_handler_config_t *sw_config);
+void jc_sw_read(jc_sw_handler_config_t *sw_config);
 
 
 
@@ -54,8 +59,8 @@ typedef struct {
 }jc_adc_handler_config_t;
 
 
-void adc_init(jc_adc_handler_config_t *adc_config, int adc_unit, int adc_atten);
-
+void jc_adc_init(jc_adc_handler_config_t *adc_config, int adc_unit, int adc_atten);
+void jc_adc_read(jc_adc_handler_config_t *adc_config);
 
 
 #ifdef _cplusplus

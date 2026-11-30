@@ -52,52 +52,12 @@ void led_init() {
     gpio_config(&led_conf);
 }
 
-
-
-
-
-
-ledc_channel_config_t chan_conf;
-
-void ledc_init() {
-    ledc_timer_config_t timer_conf = {
-        .speed_mode = LEDC_LOW_SPEED_MODE,
-        .duty_resolution = LEDC_RESOLUTION,
-        .timer_num = LEDC_TIMER,
-        .freq_hz = LEDC_FREQ_HZ,
-        .clk_cfg = LEDC_AUTO_CLK,
-    };
-    ESP_ERROR_CHECK(ledc_timer_config(&timer_conf));
-
-    const ledc_channel_config_t chan_conf = {
-        .gpio_num = LED_PIN_A,
-        .speed_mode = LEDC_LOW_SPEED_MODE,
-        .channel = LEDC_CH,
-        .intr_type = LEDC_INTR_DISABLE,
-        .timer_sel = LEDC_TIMER,
-        .duty = 0,
-        .hpoint = 0
-    };
-}
-
-void ledc_chan_init(ledc_channel_config_t* conf, int gpio, int chan) {
-    *conf = chan_conf;
-    conf->gpio_num = gpio;
-    conf->channel  = chan;
-    ESP_ERROR_CHECK(ledc_channel_config(conf));
-}
-
-void ledc_write(int ledc_ch, int duty) {
-    ESP_ERROR_CHECK(ledc_set_duty(LEDC_LOW_SPEED_MODE, ledc_ch, duty));
-    ESP_ERROR_CHECK(ledc_update_duty(LEDC_LOW_SPEED_MODE, ledc_ch));
-}
-
-
+LEDC_CH;
 
 void app_main(void)
 {
     sw_init();
-    adc_init(ADC_UNIT, ADC_ATTEN);
+    adc_init( , ADC_UNIT, ADC_ATTEN);
     led_init();
     ledc_init();
 
