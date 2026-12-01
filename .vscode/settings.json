@@ -31,5 +31,7 @@
     "--background-index",
     "--query-driver=**",
     "--compile-commands-dir=c:\\Users\\skkbr\\ESPIDFProjects\\JinControll_2.5\\JinControll_2.6\\build"
-  ]
+  ],
+  "idf.port": "COM9",
+  "idf.flashType": "UART"
 }

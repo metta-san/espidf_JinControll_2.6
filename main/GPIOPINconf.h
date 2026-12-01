@@ -15,6 +15,7 @@
 
 #define SW_LEN 8
 #define LED_LEN 6
+#define ADC_LEN 4
 
 // スイッチピン
 #define SW_PIN_A GPIO_NUM_15

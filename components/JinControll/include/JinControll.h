@@ -20,6 +20,7 @@ extern "C" {
 #endif
 
 
+// JC_SW
 
 typedef struct {
     uint8_t pin;
@@ -28,16 +29,17 @@ typedef struct {
     bool state;
 }sw_state_t;
 
-
 typedef struct {
-    sw_state_t *sw_state;
+    sw_state_t *sw_states;
     short len;
 }jc_sw_handler_config_t;
 
 void jc_sw_handler_init(jc_sw_handler_config_t *sw_config);
+void jc_sw_handler_init(jc_sw_handler_config_t *sw_config);
 void jc_sw_read(jc_sw_handler_config_t *sw_config);
 
 
+// JC_ADC
 
 typedef struct {
     int adc_chan;
@@ -45,7 +47,8 @@ typedef struct {
 }adc_state_t;
 
 typedef struct {
-    adc_state_t *adc_state;
+    adc_state_t *adc_states;
+    adc_oneshot_unit_handle_t adc_handle;
     short len;
 }jc_adc_handler_config_t;
 
@@ -54,22 +57,25 @@ void jc_adc_init(jc_adc_handler_config_t *adc_config, int adc_unit, int adc_atte
 void jc_adc_read(jc_adc_handler_config_t *adc_config);
 
 
+// JC_LEDC
 
 typedef struct {
     uint8_t pin;
-    int8_t ledc_chan;
+    int8_t chan;
+    ledc_channel_config_t chan_cfg;
     int duty;
 }ledc_state_t;
 
 typedef struct {
-    ledc_state_t *led_state;
+    ledc_state_t *ledc_states;
     short len;
+    ledc_channel_config_t chan_cfg_default;
+    ledc_timer_config_t clk_cfg;
 }jc_ledc_handler_config_t;
 
-ledc_channel_config_t* jc_ledc_config(int ledc_chan, int ledc_reso, int ledc_timer, int ledc_freq, int ledc_clk);
 
-
-
+void jc_ledc_config(jc_ledc_handler_config_t *ledc_handler_cgf, int ledc_chan, int ledc_reso, int ledc_timer, int ledc_freq, int ledc_clk);
+void jc_ledc_write(jc_ledc_handler_config_t* ledc_handler_cgf, int ledc_num, int duty);
 
 
 #ifdef _cplusplus
