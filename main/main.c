@@ -63,7 +63,6 @@ jc_ledc_handler_config_t ledc_handler_cfg = {
 
 
 
-
 void app_main(void)
 {
     jc_sw_handler_init(&sw_handler_cfg);

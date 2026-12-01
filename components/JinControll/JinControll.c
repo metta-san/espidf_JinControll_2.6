@@ -107,16 +107,18 @@ void jc_ledc_config(jc_ledc_handler_config_t *ledc_handler_cgf, int ledc_chan, i
     for (short i = 0; i < ledc_handler_cgf->len; i++)
     {
         ledc_handler_cgf->ledc_states[i].chan_cfg = ledc_handler_cgf->chan_cfg_default;
+        ledc_handler_cgf->ledc_states[i].chan_cfg.gpio_num = ledc_handler_cgf->ledc_states[i].pin;
+        ledc_handler_cgf->ledc_states[i].chan_cfg.channel = ledc_handler_cgf->ledc_states[i].chan;
         ESP_ERROR_CHECK(ledc_channel_config(&ledc_handler_cgf->ledc_states[i].chan_cfg));
+        
     }
-
 }
 
 
 
 void jc_ledc_write(jc_ledc_handler_config_t* ledc_handler_cgf, int ledc_num, int duty)
 {
-    ESP_ERROR_CHECK(ledc_set_duty(LEDC_LOW_SPEED_MODE, ledc_handler_cgf->ledc_states[ledc_num].pin, duty));
-    ESP_ERROR_CHECK(ledc_update_duty(LEDC_LOW_SPEED_MODE, ledc_handler_cgf->ledc_states[ledc_num].pin));
+    ESP_ERROR_CHECK(ledc_set_duty(LEDC_LOW_SPEED_MODE, ledc_handler_cgf->ledc_states[ledc_num].chan, duty));
+    ESP_ERROR_CHECK(ledc_update_duty(LEDC_LOW_SPEED_MODE, ledc_handler_cgf->ledc_states[ledc_num].chan));
 }
 
