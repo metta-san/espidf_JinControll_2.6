@@ -78,6 +78,12 @@ void jc_ledc_config(jc_ledc_handler_config_t *ledc_handler_cgf, int ledc_chan, i
 void jc_ledc_write(jc_ledc_handler_config_t* ledc_handler_cgf, int ledc_num, int duty);
 
 
+void jcInit();
+void jcUpdate();
+int jc_get_adc(int num);
+int jc_get_sw(int num);
+
+
 #ifdef _cplusplus
 };
 #endif

@@ -33,5 +33,5 @@
     "--compile-commands-dir=c:\\Users\\skkbr\\ESPIDFProjects\\JinControll_2.5\\JinControll_2.6\\build"
   ],
   "idf.port": "COM9",
-  "idf.flashType": "JTAG"
+  "idf.flashType": "UART"
 }
