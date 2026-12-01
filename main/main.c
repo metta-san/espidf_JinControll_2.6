@@ -1,4 +1,5 @@
 
+
 #include "JinControll.h"
 
 #include <freertos/FreeRTOS.h>
@@ -8,7 +9,6 @@
 #include "main.h"
 
 const char* TAG = "main";
-
 
 
 
@@ -22,10 +22,10 @@ void app_main(void)
     {
         jcUpdate();
 
-        int a = jc_get_adc(0);
-        int b = jc_get_adc(1);
-        int c = jc_get_adc(2);
-        int d = jc_get_adc(3);
+        int a = int12toval(jc_get_adc(0), 200, 1900, 10,  4000);
+        int b = int12toval(jc_get_adc(1), 200, 1975, 200, 4000);
+        int c = int12toval(jc_get_adc(2), 200, 2045, 30,  4000);
+        int d = int12toval(jc_get_adc(3), 200, 1978, 300, 4000);
         
         ESP_LOGI(TAG, "%d %d %d %d" "", a, b, c, d);
 

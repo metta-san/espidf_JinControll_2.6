@@ -9,6 +9,24 @@
 
 
 
+
+int clamp_int(int val, int min, int max) {
+    if (val < min) return min;
+    if (val > max) return max;
+    return val;
+}
+
+int map_int(int x, int in_min, int in_max, int out_min, int out_max) {
+    return (x - in_min) * (out_max - out_min) / (in_max - in_min) + out_min;
+}
+
+
+
+
+
+
+
+
 // JC_SW
 
 void jc_sw_handler_init(jc_sw_handler_config_t *sw_config)
@@ -202,13 +220,26 @@ void jcUpdate()
 }
 
 
-int jc_get_sw(int num)
+
+int jc_get_sw(short num)
 {
     return sw_handler_cfg.sw_states[num].state;
 }
 
-int jc_get_adc(int num)
+int int12toval(int a, short clim, short c, short min, short max) {
+    if (a>c) {
+        a = clamp_int(map_int(abs(a), c + clim, max, 0, 127), 0, 127);
+    }
+    else {
+        a = clamp_int(map_int(abs(a), min, c - clim, -128, 0), -128, 0);
+    }
+    return a;
+}
+
+
+int jc_get_adc(short num)
 {
     return adc_handler_cfg.adc_states[num].adc_val;
+    // int12toval(adc_handler_cfg.adc_states[num].adc_val, ADC_OFFSET_CENTER_LIMIT, ADC_OFFSET_CENTER, ADC_OFFSET_MIN, ADC_OFFSET_MAX);
 }
 

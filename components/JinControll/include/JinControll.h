@@ -80,8 +80,14 @@ void jc_ledc_write(jc_ledc_handler_config_t* ledc_handler_cgf, int ledc_num, int
 
 void jcInit();
 void jcUpdate();
-int jc_get_adc(int num);
-int jc_get_sw(int num);
+int jc_get_adc(short num);
+int jc_get_sw(short num);
+
+
+
+
+int int12toval(int a, short clim, short c, short min, short max);
+
 
 
 #ifdef _cplusplus
